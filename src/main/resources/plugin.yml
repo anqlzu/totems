@@ -1,0 +1,15 @@
+name: PermadeathTotems
+version: 1.0.0
+main: tech.permadeathtotems.PermadeathTotems
+api-version: '1.20'
+depend: [Permadeath]
+description: Totems extra (Finch, Remmington, Dalton, Rempa) para el plugin Permadeath.
+commands:
+  pdtotem:
+    description: Entrega los tótems personalizados
+    usage: /pdtotem give <finch|remmington|dalton|rempa> [jugador] [cantidad]
+    permission: permadeathtotems.give
+permissions:
+  permadeathtotems.give:
+    description: Permite usar /pdtotem give
+    default: op

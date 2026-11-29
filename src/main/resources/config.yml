@@ -1,0 +1,65 @@
+# Probabilidades en PORCENTAJE (1.0 = 1%, 100.0 = siempre).
+# extra-hearts: corazones extra mientras el tótem esté en la mano principal o secundaria (0 = ninguno).
+#               No se acumulan: aplica el bono más alto.
+# custom-model-data: debe coincidir con el resource pack (7001-7004).
+totems:
+  finch:
+    # Cae de: murciélago (BAT). Funciona como la medalla: nunca falla.
+    drop-chance: 1.0
+    extra-hearts: 2
+    custom-model-data: 7001
+  remmington:
+    # Tótem común (sufre la probabilidad de fallo del plugin). Sus drops están en "drop-rules".
+    # Si es true, el tótem normal que suelta el Evoker se reemplaza por el Remmington.
+    replace-vanilla-drop: true
+    extra-hearts: 0
+    custom-model-data: 7002
+  dalton:
+    # +corazones, sufre la probabilidad de fallo del plugin. Sus drops están en "drop-rules".
+    extra-hearts: 2
+    custom-model-data: 7003
+  rempa:
+    # Cae de: warden (WARDEN). Al usarse regenera la vida completa. Sufre la probabilidad de fallo.
+    drop-chance: 5.0
+    # Desde este dia, la probabilidad baja a late-drop-chance (el Rempa es un ingrediente de El Legado de BigBan).
+    late-from-day: 30
+    late-drop-chance: 1.0
+    extra-hearts: 0
+    custom-model-data: 7004
+
+# Drops de Remmington y Dalton según el día de Permadeath (from-day y to-day incluidos).
+drop-rules:
+  # Evoker: solo hasta el día 19. Desde el día 20 ya no suelta ninguno.
+  evoker:
+    - from-day: 0
+      to-day: 19
+      remmington: 100.0
+      dalton: 1.0
+  # Ravager (normal o Ultra) muerto por un jugador, días 20-39.
+  ravager:
+    - from-day: 20
+      to-day: 24
+      remmington: 1.0
+      dalton: 0.0
+    - from-day: 25
+      to-day: 39
+      remmington: 20.0
+      dalton: 0.0
+  # Ultra Ravager, desde el día 40, solo en el Nether.
+  ultra-ravager:
+    - from-day: 40
+      to-day: 59
+      remmington: 100.0
+      dalton: 1.0
+    - from-day: 60
+      to-day: 9999
+      remmington: 33.0
+      dalton: 0.0
+
+# Resource pack de JAVA (el original de Permadeath + los tótems).
+# Permadeath envía su propio pack al entrar; si activas esto, este plugin envía el tuyo
+# unos segundos después para reemplazarlo. Pon aquí el enlace directo de descarga (Dropbox: termina en ?dl=1).
+resource-pack:
+  enabled: false
+  url: ""
+  delay-ticks: 40
